@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Resume Builder</title>
+    <link rel="stylesheet" href="web.css">
+</head>
+<body>
+    <header>
+        <h1>Advanced Resume Builder</h1>
+        <p>Fill in your information to create a professional resume.</p>
+    </header>
+
+    <section id="template-section">
+        <label>Select a Resume Template:</label>
+        <select id="template-select" onchange="changeTemplate()">
+            <option value="template1">Template 1</option>
+            <option value="template2">Template 2</option>
+        </select>
+    </section>
+
+    <!-- Resume Form -->
+    <form id="resume-form">
+        <h2>Personal Information</h2>
+        <input type="text" id="name" placeholder="Full Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="tel" id="phone" placeholder="Phone" required>
+        <textarea id="objective" placeholder="Objective (Optional)" rows="3"></textarea>
+
+        <h2>Education</h2>
+        <input type="text" id="school" placeholder="High School (e.g., ABC High School, Year)">
+        <input type="text" id="college" placeholder="College (e.g., ABC University, Degree, Year)">
+
+        <h2>Projects</h2>
+        <textarea id="projects" placeholder="Briefly describe relevant projects" rows="3"></textarea>
+
+        <h2>Work Experience</h2>
+        <textarea id="experience" placeholder="Describe your work experience" rows="3"></textarea>
+
+        <h2>Additional Information</h2>
+        <input type="text" id="languages" placeholder="Known Languages">
+        <input type="text" id="skills" placeholder="Skills (e.g., HTML, CSS)">
+        <textarea id="awards" placeholder="Awards or Achievements (Optional)" rows="2"></textarea>
+        <textarea id="hobbies" placeholder="Hobbies (Optional)" rows="2"></textarea>
+
+        <button type="button" onclick="generateResume()">Generate Resume</button>
+    </form>
+
+    <!-- Resume Preview and Download -->
+    <section id="resume-output" style="display: none;">
+        <h2>Resume Preview</h2>
+        <div id="resume-content"></div>
+        <button onclick="downloadResume()">Download as PDF</button>
+    </section>
+
+    <script src="web.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+</body>
+</html>
